@@ -1092,50 +1092,97 @@ m9PHvFGroR38s+R6e/guei9w9MZ/gjGeKUI2aGhEK+36KFqaY2Yle1agLVeXBxCFtNurpOgek+EydbrT
 "use strict";
 
 const CAMPAIGN = {
-  title: "11月終極清倉・筆筆加碼狂歡送",
-  copyName: "11月終極清倉", // 「優惠名稱」按鈕複製的固定文字
+  title: "1212 年終發薪狂歡祭",
+  copyName: "1212年終發薪狂歡祭", // 「優惠名稱」按鈕複製的固定文字
   parts: [
     {
-      id: "nov",
-      title: "11月終極清倉・筆筆加碼狂歡送",
-      tab: "筆筆加碼",
-      short: "儲值送 3%～8%",
-      name: "11月終極清倉",
-      start: "2026-11-27 00:00",
-      end: "2026-11-30 23:59:59",
-      date: "即刻起～11/30（一）23:59",
-      tagline: "單筆儲值最高送 8%・每日可領 3 次・彩金 5 倍流水",
-      chip: "月末限時 4 天 · 每日可領 3 次",
+      id: "pay1",
+      title: "第一重｜筆筆加碼禮・單筆儲值秒送",
+      tab: "第一重",
+      short: "單筆送 108～2,988",
+      name: "1212年終發薪狂歡祭-第一重",
+      start: "2026-12-02 00:00",
+      end: "2026-12-12 23:59:59",
+      date: "即刻起～12/12（六）23:59",
+      tagline: "每筆儲值都能申請・最高送 $2,988・彩金 3 倍流水",
+      chip: "不限次數 · 可與第二重疊加",
       tiers: [
-        { min:3000, pct:3 },
-        { min:10000, pct:5 },
-        { min:50000, pct:8 },
+        { min:2000, bonus:108, label:"單筆儲值滿 2,000 送 108" },
+        { min:5000, bonus:288, label:"單筆儲值滿 5,000 送 288" },
+        { min:10000, bonus:588, label:"單筆儲值滿 10,000 送 588" },
+        { min:50000, bonus:2988, label:"單筆儲值滿 50,000 送 2988" },
       ],
       turnover: "彩金",
-      multiplier: 5,
-      tierNote: "單筆儲值滿 3,000 即可申請 · 錢包餘額須低於 100 點 · 每日可領 3 次",
-      footnote: "每日可領 3 次 · 錢包餘額須低於 100 點 · 出款需達彩金 5 倍流水 · 活動至 11/30 23:59",
+      multiplier: 3,
+      tierHint: "依單筆儲值金額自動套用最高一階",
+      tierNote: "單筆儲值滿 2,000 即可申請 · 不限次數 · 錢包餘額須低於 $100",
+      footnote: "不限次數 · 錢包餘額須低於 $100 · 出款需達彩金 3 倍流水 · 活動至 12/12 23:59",
       terms: [
         "儲值完成後，未下注前聯繫客服申請。",
-        "申請時錢包餘額須低於 100 點。",
-        "單筆儲值滿 3,000 即可申請，依單筆儲值金額適用最高一階。",
-        "每日最多可申請 3 次。",
+        "申請時錢包餘額須低於 $100。",
+        "單筆儲值滿 2,000 即可申請，依單筆儲值金額適用最高一階。",
+        "每筆儲值皆可申請，不限次數；儲值金額同時列入第二重累計。",
         "完成碼量或耗盡後儲值才可領取下一筆優惠。",
+        "第一重彩金需達 3 倍流水（碼量＝彩金 × 3）。",
       ],
       rules: [
-        "活動時間：即刻起～11/30（一）23:59 止。",
-        "單筆儲值 $3,000～$9,999 贈 3%；$10,000～$49,999 贈 5%；$50,000 以上贈 8%。",
-        "彩金碼量為彩金 * 5 倍流水後方可申請出款。",
-        "每日最多可申請 3 次。",
-        "申請時錢包餘額須低於 100 點。",
+        "活動時間：即刻起～12/12（六）23:59 止。",
+        "單筆儲值滿 $2,000 贈 $108；滿 $5,000 贈 $288；滿 $10,000 贈 $588；滿 $50,000 贈 $2,988，依單筆儲值金額適用最高一階。",
+        "第一重彩金碼量為彩金 * 3 倍流水後方可申請出款。",
+        "每筆儲值皆可申請，不限次數，可與第二重疊加。",
+        "申請時錢包餘額須低於 $100。",
         "領取此優惠者，禁止遊玩「QT 電子－碰撞類遊戲」。",
         "儲值完成後，未下注前聯繫客服申請。",
         "黃金豹保有最終審核權，有權拒絕發放彩金。",
         "黃金豹保留本活動之最終解釋權。",
       ],
     },
+    {
+      id: "pay2",
+      title: "第二重｜雙12 累計大回饋・最高 $18,666",
+      tab: "第二重",
+      short: "累計最高 18,666",
+      name: "1212年終發薪狂歡祭-第二重",
+      start: "2026-12-02 00:00",
+      end: "2026-12-14 23:59:59",
+      date: "累計至 12/12（六）23:59・12/13（日）12:00 後派發",
+      tagline: "11 天儲值通通累計・最高送 $18,666・彩金 10 倍流水",
+      chip: "累計至 12/12 · 12/13 12:00 後派發 · 限領一次",
+      input: { label:"活動期間累計儲值", hint:"請輸入會員 12/02 起累計儲值", placeholder:"例如 100,000", unit:"$", gate:"累計" },
+      tiers: [
+        { min:10000, bonus:266, label:"累計儲值滿 10,000 送 266" },
+        { min:50000, bonus:1666, label:"累計儲值滿 50,000 送 1666" },
+        { min:100000, bonus:3666, label:"累計儲值滿 100,000 送 3666" },
+        { min:500000, bonus:18666, label:"累計儲值滿 500,000 送 18666" },
+      ],
+      turnover: "彩金",
+      multiplier: 10,
+      tierHint: "依活動期間累計儲值自動套用最高一階",
+      tierNote: "四階擇最高一階 · 12/13 12:00 後派發 · 限領一次 · 彩金 10 倍流水",
+      footnote: "累計至 12/12 23:59 · 12/13 12:00 後陸續派發 · 出款需達彩金 10 倍流水",
+      terms: [
+        "12/02～12/12 期間所有儲值金額皆列入累計。",
+        "累計儲值滿 1 萬贈 266；滿 5 萬贈 1,666；滿 10 萬贈 3,666；滿 50 萬贈 18,666。",
+        "累計儲值統計至 12/12（六）23:59，彩金統一於 12/13（日）12:00 後陸續派發。",
+        "每位會員限領一次，依活動期間累計儲值適用最高一階。",
+        "可與第一重疊加。",
+        "第二重彩金需達 10 倍流水（碼量＝彩金 × 10）。",
+      ],
+      rules: [
+        "累計時間：即刻起～12/12（六）23:59 止；彩金統一於 12/13（日）12:00 後陸續派發。",
+        "活動期間累計儲值滿 $10,000 贈 $266；滿 $50,000 贈 $1,666；滿 $100,000 贈 $3,666；滿 $500,000 贈 $18,666。",
+        "每位會員限領一次，依活動期間累計儲值適用最高一階。",
+        "第二重彩金碼量為彩金 * 10 倍流水後方可申請出款。",
+        "可與第一重疊加。",
+        "申請時錢包餘額須低於 $100。",
+        "領取此優惠者，禁止遊玩「QT 電子－碰撞類遊戲」。",
+        "黃金豹保有最終審核權，有權拒絕發放彩金。",
+        "黃金豹保留本活動之最終解釋權。",
+      ],
+    },
   ],
 };
+
 
 
 
@@ -1306,7 +1353,7 @@ function tierLabel(t){
   return `儲 ${money(t.min)} 送 ${giftText(t)}`;
 }
 const tierFor = (p, deposit) => [...p.tiers].reverse().find(t => deposit >= t.min) || null;
-const turnoverText = t => !t.multiplier ? "（各重碼量合計）" : t.withDeposit ? `（本金＋彩金）× ${t.multiplier} 倍` : `（彩金）× ${t.multiplier} 倍`;
+const turnoverText = t => !t.multiplier ? (t.breakdown ? `（${t.breakdown}）` : "（各重碼量合計）") : t.withDeposit ? `（本金＋彩金）× ${t.multiplier} 倍` : `（彩金）× ${t.multiplier} 倍`;
 const shortfall = (p, deposit, min) => { const u = p.input.unit; return `${p.input.label} ${u}${money(deposit)} 未達最低門檻 ${u}${money(min)}，差額 ${u}${money(min - deposit)}。`; };
 
 function calculate(p, depositRaw, pick = -1, flowRaw = ""){
@@ -1413,7 +1460,8 @@ function calculateCombo(parts, raws){
   const tiers = subs.map(x => x.r.tier).filter(Boolean);
   const mults = new Set(tiers.map(t => t.multiplier)), wds = new Set(tiers.map(t => t.withDeposit));
   const same = mults.size === 1 && wds.size === 1;
-  const tier = { min:0, bonus:0, multiplier: same ? [...mults][0] : 0, withDeposit: same && [...wds][0],
+  const breakdown = same ? "" : subs.filter(x => x.r.tier).map(x => `${partShort(x.p)} ${x.r.tier.withDeposit ? "（本金＋彩金）" : plain(x.r.bonus)}×${x.r.tier.multiplier}`).join("＋");
+  const tier = { min:0, bonus:0, multiplier: same ? [...mults][0] : 0, withDeposit: same && [...wds][0], breakdown,
     label: subs.map(x => `${partShort(x.p)} ${x.r.ok ? plain(x.r.bonus) : INELIGIBLE}`).join("＋") };
   const out = { promo, tier, lines, subs, deposit, combo:true, capped:false, stackHint:"" };
   const clash = exPs.find((p, i) => exPs.findIndex(q => fieldOf(q) === fieldOf(p)) !== i);
@@ -2571,8 +2619,50 @@ window.__selfTest = function(){
   eq(buildRemark(w23).endsWith(` ${CAMPAIGN.copyName}-第二重＋第三重-7076`), true, "續航合併備註");
   eq([liveParts(Date.parse("2026-11-15T23:59:59+08:00"), [V1, V2, V3]).length, liveParts(Date.parse("2026-11-22T23:59:58+08:00"), [V1, V2, V3]).length, liveParts(Date.parse("2026-11-23T00:00:00+08:00"), [V1, V2, V3]).map(x => x.id), liveParts(Date.parse("2026-11-23T23:59:58+08:00"), [V1, V2, V3]).map(x => x.id), liveParts(Date.parse("2026-11-24T00:00:00+08:00"), [V1, V2, V3]).length], [3, 3, ["vip2"], ["vip2"], 0], "續航：第一、三重 11/22 23:59 結束，第二重留到 11/23 23:59 申請");
   eq([V1, V2, V3].some(canStack), false, "續航不顯示 1+1 疊加勾選");
-  eq([PART_ERRORS.length, PARTS.map(x => x.id), CAMPAIGN.copyName], [0, ["nov"], "11月終極清倉"], "11月終極清倉設定正確");
-  const NV = PARTS[0];
+  const OLD_NOV = [
+    {
+      id: "nov",
+      title: "11月終極清倉・筆筆加碼狂歡送",
+      tab: "筆筆加碼",
+      short: "儲值送 3%～8%",
+      name: "11月終極清倉",
+      start: "2026-11-27 00:00",
+      end: "2026-11-30 23:59:59",
+      date: "即刻起～11/30（一）23:59",
+      tagline: "單筆儲值最高送 8%・每日可領 3 次・彩金 5 倍流水",
+      chip: "月末限時 4 天 · 每日可領 3 次",
+      tiers: [
+        { min:3000, pct:3 },
+        { min:10000, pct:5 },
+        { min:50000, pct:8 },
+      ],
+      turnover: "彩金",
+      multiplier: 5,
+      tierNote: "單筆儲值滿 3,000 即可申請 · 錢包餘額須低於 100 點 · 每日可領 3 次",
+      footnote: "每日可領 3 次 · 錢包餘額須低於 100 點 · 出款需達彩金 5 倍流水 · 活動至 11/30 23:59",
+      terms: [
+        "儲值完成後，未下注前聯繫客服申請。",
+        "申請時錢包餘額須低於 100 點。",
+        "單筆儲值滿 3,000 即可申請，依單筆儲值金額適用最高一階。",
+        "每日最多可申請 3 次。",
+        "完成碼量或耗盡後儲值才可領取下一筆優惠。",
+      ],
+      rules: [
+        "活動時間：即刻起～11/30（一）23:59 止。",
+        "單筆儲值 $3,000～$9,999 贈 3%；$10,000～$49,999 贈 5%；$50,000 以上贈 8%。",
+        "彩金碼量為彩金 * 5 倍流水後方可申請出款。",
+        "每日最多可申請 3 次。",
+        "申請時錢包餘額須低於 100 點。",
+        "領取此優惠者，禁止遊玩「QT 電子－碰撞類遊戲」。",
+        "儲值完成後，未下注前聯繫客服申請。",
+        "黃金豹保有最終審核權，有權拒絕發放彩金。",
+        "黃金豹保留本活動之最終解釋權。",
+      ],
+    },
+  ];
+  const NOVN = OLD_NOV.map(x => normalizePromo(x, x.id));
+  eq(NOVN.map(x => x.ok && x.promo.id), ["nov"], "11月清倉（引擎測試資料）設定正確");
+  const NV = NOVN[0].promo;
   eq([fieldOf(NV), NV.tiers.map(t => [t.min, t.pct, t.multiplier, t.withDeposit])], ["amount", [[3000,3,5,false],[10000,5,5,false],[50000,8,5,false]]], "11月清倉：門檻與流水");
   [["3000",3,90,450],["9999",3,299,1495],["10000",5,500,2500],["49999",5,2499,12495],["5萬",8,4000,20000],["100萬",8,80000,400000]].forEach(([d,pct,b,req]) => {
     const r = calculate(NV, d);
@@ -2584,7 +2674,37 @@ window.__selfTest = function(){
   ["申請項目：11月終極清倉","本次儲值：10,000\n","獲得彩金：500\n","彩金碼量：2500\n","3.彩金碼量為彩金 * 5 倍流水後方可申請出款。","5.申請時錢包餘額須低於 100 點。","6.領取此優惠者，禁止遊玩「QT 電子－碰撞類遊戲」。","9.黃金豹保留本活動之最終解釋權。"].forEach(x => { if(!nvf.includes(x)) fails.push(`11月清倉結束文案缺: ${x}`); });
   if(/(加贈彩金|獲得彩金|彩金碼量)[:：][^\n]*[$,]\d/.test(nvc + nvf)) fails.push("11月清倉彩金與碼量不應有 $ 或逗號");
   eq([buildRemark(nv).endsWith(" 11月終極清倉-5%-500"), buildRemark(calculate(NV, "5萬")).endsWith(" 11月終極清倉-8%-4000")], [true, true], "11月清倉備註");
-  eq([liveParts(Date.parse("2026-11-30T23:59:58+08:00")).length, liveParts(Date.parse("2026-12-01T00:00:00+08:00")).length], [1, 0], "11月清倉 11/30 23:59 仍在、12/01 00:00 結束");
+  eq([liveParts(Date.parse("2026-11-30T23:59:58+08:00"), [NV]).length, liveParts(Date.parse("2026-12-01T00:00:00+08:00"), [NV]).length], [1, 0], "11月清倉 11/30 23:59 仍在、12/01 00:00 結束");
+  eq([PART_ERRORS.length, PARTS.map(x => x.id), CAMPAIGN.copyName], [0, ["pay1","pay2"], "1212年終發薪狂歡祭"], "1212 狂歡祭兩重設定正確");
+  const [Y1, Y2] = PARTS;
+  eq([fieldOf(Y1), fieldOf(Y2), Y1.tiers.map(t => t.multiplier), Y2.tiers.map(t => t.multiplier)], ["amount", "extra", [3,3,3,3], [10,10,10,10]], "1212：欄位與流水倍數");
+  [["2000",108],["4999",108],["5000",288],["9999",288],["1萬",588],["49999",588],["5萬",2988],["100萬",2988]].forEach(([d,b]) => {
+    const r = calculate(Y1, d);
+    eq([r.ok, r.bonus, r.required], [true, b, b * 3], `1212 第一重 calculate(${d})`);
+  });
+  eq(calculate(Y1, "1999").reason, "本次儲值 $1,999 未達最低門檻 $2,000，差額 $1。", "1212 第一重未達門檻");
+  const y1 = calculate(Y1, "1萬"), y1c = buildConfirm(y1), y1f = buildFinish(y1);
+  ["申請 【1212年終發薪狂歡祭-第一重】","適用方案:單筆儲值滿 10,000 送 588","本次儲值:$10,000\n","加贈彩金:588\n","彩金碼量:1764（彩金）× 3 倍","所需計算方式:(10000)+(1764)=(11764)","申請時錢包餘額須低於 $100。","完成碼量或耗盡後儲值才可領取下一筆優惠。","請問您是否確認申請？"].forEach(x => { if(!y1c.includes(x)) fails.push(`1212 第一重確認文案缺: ${x}`); });
+  ["申請項目：1212年終發薪狂歡祭-第一重","獲得彩金：588\n","彩金碼量：1764\n","3.第一重彩金碼量為彩金 * 3 倍流水後方可申請出款。","9.黃金豹保留本活動之最終解釋權。"].forEach(x => { if(!y1f.includes(x)) fails.push(`1212 第一重結束文案缺: ${x}`); });
+  [["1萬",266],["49999",266],["5萬",1666],["10萬",3666],["499999",3666],["50萬",18666],["1000萬",18666]].forEach(([d,b]) => {
+    const r = calculate(Y2, d);
+    eq([r.ok, r.bonus, r.required], [true, b, b * 10], `1212 第二重 calculate(${d})`);
+  });
+  eq(calculate(Y2, "9999").reason, "活動期間累計儲值 $9,999 未達最低門檻 $10,000，差額 $1。", "1212 第二重未達門檻");
+  const y2 = calculate(Y2, "5萬"), y2c = buildConfirm(y2), y2f = buildFinish(y2);
+  ["申請 【1212年終發薪狂歡祭-第二重】","活動期間累計儲值:$50,000\n","加贈彩金:1666\n","彩金碼量:16660（彩金）× 10 倍","所需計算方式:(0)+(16660)=(16660)","彩金統一於 12/13（日）12:00 後陸續派發。","每位會員限領一次，依活動期間累計儲值適用最高一階。"].forEach(x => { if(!y2c.includes(x)) fails.push(`1212 第二重確認文案缺: ${x}`); });
+  ["申請項目：1212年終發薪狂歡祭-第二重","活動期間累計儲值：50,000\n","獲得彩金：1666\n","彩金碼量：16660\n","1.累計時間：即刻起～12/12（六）23:59 止；彩金統一於 12/13（日）12:00 後陸續派發。","4.第二重彩金碼量為彩金 * 10 倍流水後方可申請出款。","9.黃金豹保留本活動之最終解釋權。"].forEach(x => { if(!y2f.includes(x)) fails.push(`1212 第二重結束文案缺: ${x}`); });
+  [y1c, y1f, y2c, y2f].forEach(x => { if(/(加贈彩金|獲得彩金|彩金碼量)[:：][^\n]*[$,]\d/.test(x)) fails.push("1212 彩金與碼量不應有 $ 或逗號"); });
+  eq([buildRemark(y1).endsWith(" 1212年終發薪狂歡祭-第一重-588"), buildRemark(y2).endsWith(" 1212年終發薪狂歡祭-第二重-1666")], [true, true], "1212 備註");
+  const y12 = calculateCombo([Y1, Y2], { amount:"1萬", extra:"5萬" }), y12c = buildConfirm(y12), y12f = buildFinish(y12);
+  eq([y12.ok, y12.bonus, y12.required], [true, 2254, 18424], "1212 合併：第一重 3 倍＋第二重 10 倍分開算再加總");
+  ["申請 【1212年終發薪狂歡祭-第一重＋第二重】","本次儲值:$10,000\n","活動期間累計儲值:$50,000\n","加贈彩金:2254\n","彩金碼量:18424（第一重 588×3＋第二重 1666×10）","所需計算方式:(10000)+(18424)=(28424)","第一重彩金需達 3 倍流水（碼量＝彩金 × 3）。","第二重彩金需達 10 倍流水（碼量＝彩金 × 10）。"].forEach(x => { if(!y12c.includes(x)) fails.push(`1212 合併確認文案缺: ${x}`); });
+  ["獲得彩金：2254\n","彩金碼量：18424\n","第一重彩金碼量為彩金 * 3 倍流水後方可申請出款。","第二重彩金碼量為彩金 * 10 倍流水後方可申請出款。"].forEach(x => { if(!y12f.includes(x)) fails.push(`1212 合併結束文案缺: ${x}`); });
+  const y12r = y12f.split("活動規則：\n")[1].split("\n系統已派發完成")[0].split("\n").map(x => x.replace(/^\d+\./, ""));
+  eq(y12r.slice(-3), ["領取此優惠者，禁止遊玩「QT 電子－碰撞類遊戲」。", "黃金豹保有最終審核權，有權拒絕發放彩金。", "黃金豹保留本活動之最終解釋權。"], "1212 合併：黃金豹條款放最後");
+  eq(buildRemark(y12).endsWith(" 1212年終發薪狂歡祭-第一重＋第二重-2254"), true, "1212 合併備註");
+  eq([liveParts(Date.parse("2026-12-12T23:59:58+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-13T00:00:00+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-14T23:59:58+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-15T00:00:00+08:00")).length], [["pay1","pay2"], ["pay2"], ["pay2"], 0], "1212：第一重 12/12 23:59 結束，第二重留到 12/14 23:59");
+  eq(PARTS.some(canStack), false, "1212 不顯示 1+1 疊加勾選");
   bad({ ...base, input:"none", tiers:[{ bonus:1 }, { bonus:2 }] }, "固定彩金", "免輸入只能一個方案");
   eq(startLabel(R), "10/20 19:00 開始", "開始時間顯示（台灣時間）");
   eq(timeLeft(90 * 60000), "剩 1 小時 30 分", "剩餘時間");

@@ -1207,12 +1207,14 @@ const CAMPAIGN = {
         "活動期間當日累計負盈利達 $5,000 以上，且錢包餘額低於 $100。",
         "隔日儲值任意金額後，即贈 5% 聖誕救援金（最高送 $3,888）。",
         "第三重救援金於隔日儲值後申請。",
+        "第三重不可與第一重重複申請。",
         "第三重彩金需達 3 倍流水（碼量＝彩金 × 3）。",
       ],
       rules: [
         "活動時間：12/24（四）即刻起～12/27（日）23:59 止；救援金於隔日儲值後申請。",
         "活動期間當日累計負盈利達 $5,000 以上（且錢包餘額低於 $100），隔日儲值任意金額，即贈負盈利 5% 聖誕救援金（最高 $3,888）。",
         "第三重彩金碼量為彩金 * 3 倍流水後方可申請出款。",
+        "第三重不可與第一重重複申請。",
         "申請時錢包餘額須低於 $100。",
         "領取此優惠者，禁止遊玩「QT 電子－碰撞類遊戲」。",
         "黃金豹保有最終審核權，有權拒絕發放彩金。",
@@ -1507,6 +1509,7 @@ function calculateCombo(parts, raws){
   const tier = { min:0, bonus:0, multiplier: same ? [...mults][0] : 0, withDeposit: same && [...wds][0], breakdown,
     label: subs.map(x => `${partShort(x.p)} ${x.r.ok ? plain(x.r.bonus) : INELIGIBLE}`).join("＋") };
   const out = { promo, tier, lines, subs, deposit, combo:true, capped:false, stackHint:"" };
+  if(parts.some(p => p.id === "xm1") && parts.some(p => p.id === "xm3")) return { ...out, ok:false, bonus:0, required:0, reason:"第三重不可與第一重重複申請。" };
   const clash = exPs.find((p, i) => exPs.findIndex(q => fieldOf(q) === fieldOf(p)) !== i);
   if(clash) return { ...out, ok:false, bonus:0, required:0, reason:`【${partShort(clash)}】與其他重共用同一個輸入欄，請分開申請。` };
   const bad = subs.filter(x => !x.r.ok);
@@ -1774,7 +1777,15 @@ function paintCombo(){
     const cb = document.createElement("input");
     cb.type = "checkbox";
     cb.checked = comboSel.has(p.id);
-    cb.addEventListener("change", () => { if(cb.checked) comboSel.add(p.id); else comboSel.delete(p.id); onComboChange(); });
+    cb.addEventListener("change", () => {
+      if(cb.checked){
+        comboSel.add(p.id);
+        // 第三重不可與第一重重複申請：勾其中一重時，取消另一重
+        if(p.id === "xm3") comboSel.delete("xm1");
+        if(p.id === "xm1") comboSel.delete("xm3");
+      } else comboSel.delete(p.id);
+      onComboChange();
+    });
     lb.append(cb, document.createTextNode(partShort(p)));
     list.appendChild(lb);
   });
@@ -2923,6 +2934,13 @@ window.__selfTest = function(){
   [`申請 【${CAMPAIGN.copyName}-第一重＋第二重】`,"本次儲值:$10,000\n","活動期間累計儲值:$80,000\n","加贈彩金:2346\n","彩金碼量:10814（第一重 458×3＋第二重 1888×5）"].forEach(x => { if(!x12c.includes(x)) fails.push(`聖誕合併確認文案缺: ${x}`); });
   eq([liveParts(Date.parse("2026-12-27T23:59:58+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-28T00:00:00+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-28T23:59:58+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-29T00:00:00+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-31T23:59:58+08:00")).map(x => x.id), liveParts(Date.parse("2027-01-01T00:00:00+08:00")).length], [["xm1","xm2","xm3"], ["xm2","xm3"], ["xm2","xm3"], ["xm2"], ["xm2"], 0], "聖誕：第一重 12/27 23:59 結束，第三重留到 12/28 23:59，第二重留到 12/31 23:59 領取截止");
   eq(PARTS.some(canStack), false, "聖誕不顯示 1+1 疊加勾選");
+  const x13 = calculateCombo([X1, X3], { amount:"1萬", extra2:"10000" });
+  eq([x13.ok, x13.reason], [false, "第三重不可與第一重重複申請。"], "聖誕：第三重不可與第一重重複申請");
+  const x123 = calculateCombo([X1, X2, X3], { amount:"1萬", extra:"8萬", extra2:"10000" });
+  eq([x123.ok, x123.reason], [false, "第三重不可與第一重重複申請。"], "聖誕：三重一起申請時，第三重仍不可與第一重重複申請");
+  const x23 = calculateCombo([X2, X3], { extra:"8萬", extra2:"10000" });
+  eq(x23.ok, true, "聖誕：第二重與第三重仍可合併申請");
+  if(!x3c.includes("第三重不可與第一重重複申請。") || !x3f.includes("第三重不可與第一重重複申請。")) fails.push("聖誕第三重文案缺：第三重不可與第一重重複申請。");
   bad({ ...base, input:"none", tiers:[{ bonus:1 }, { bonus:2 }] }, "固定彩金", "免輸入只能一個方案");
   eq(startLabel(R), "10/20 19:00 開始", "開始時間顯示（台灣時間）");
   eq(timeLeft(90 * 60000), "剩 1 小時 30 分", "剩餘時間");

@@ -2964,6 +2964,7 @@ const MUSIC_VOLUME = 0.5;
 
 (() => {
   const audio = $("bgm"), btn = $("music-btn"), txt = $("music-txt"), entry = $("entry");
+  const musicUrl = /^https?:$/.test(location.protocol) ? `${MUSIC_SRC}?t=${Date.now()}` : MUSIC_SRC;
   const UNLOCK = ["pointerdown", "keydown", "touchstart"];
   let started = false;
   const playing = () => !audio.paused && !audio.ended;
@@ -3004,7 +3005,7 @@ const MUSIC_VOLUME = 0.5;
       const fin = v => { if(!done){ done = true; res(v); } };
       audio.addEventListener("loadedmetadata", () => fin(true), { once:true });
       audio.addEventListener("error", () => fin(false), { once:true });
-      if(/^https?:$/.test(location.protocol)) fetch(MUSIC_SRC, { method:"HEAD", cache:"no-store" }).then(r => fin(r.ok)).catch(() => {});
+      if(/^https?:$/.test(location.protocol)) fetch(musicUrl, { method:"HEAD", cache:"no-store" }).then(r => fin(r.ok)).catch(() => {});
     });
   }
   audio.addEventListener("error", () => { btn.hidden = true; stopListening(); hideEntry(); });
@@ -3014,7 +3015,7 @@ const MUSIC_VOLUME = 0.5;
   UNLOCK.forEach(ev => document.addEventListener(ev, onFirstTouch, { capture:true, passive:true }));
   const ready = sourceReady();
   ready.then(ok => { btn.hidden = !ok; if(!ok){ stopListening(); hideEntry(); } });
-  audio.src = MUSIC_SRC;
+  audio.src = musicUrl;
   begin().catch(err => { if(err && err.name === "NotAllowedError") ready.then(ok => { if(ok) showEntry(); }); });
 })();
 </script>

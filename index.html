@@ -1187,21 +1187,21 @@ const CAMPAIGN = {
       id: "xm3",
       title: "第三重｜聖誕暖心保險・負盈利回血救援金",
       tab: "第三重",
-      short: "負盈利 5% 最高 3,888",
+      short: "隔日儲值 5% 最高 3,888",
       name: "聖誕狂歡三重暴擊-第三重",
       start: "2026-12-25 00:00",
       end: "2026-12-28 23:59:59",
       date: "12/24～12/27 當日負盈利達標・隔日儲值後申請",
-      tagline: "當日累計負盈利達 $5,000・隔日儲值即贈負盈利 5%・最高 $3,888",
+      tagline: "前一日負盈利達 $5,000・隔日儲值任意金額即贈 5%・最高 $3,888",
       chip: "隔日儲值任意金額後申請 · 錢包餘額須低於 $100 · 彩金 3 倍流水",
-      input: { label:"當日累計負盈利", hint:"請輸入會員前一日累計負盈利", placeholder:"例如 10,000", unit:"$", gate:"負盈利" },
+      input: { label:"本次儲值", hint:"請輸入隔日儲值金額（任意金額）", placeholder:"例如 1,300", unit:"$", gate:"隔日儲值" },
       tiers: [
-        { min:5000, pct:5, cap:3888, label:"當日累計負盈利 5% 救援金" },
+        { min:1, pct:5, cap:3888, label:"隔日儲值任意金額 5% 救援金" },
       ],
       turnover: "彩金",
       multiplier: 3,
-      tierHint: "當日累計負盈利滿 $5,000 即可申請 · 救援金＝負盈利 × 5%",
-      tierNote: "須另行核對：錢包餘額低於 $100 · 隔日已儲值任意金額 · 最高送 3,888",
+      tierHint: "隔日儲值任意金額即可申請 · 救援金＝隔日儲值 × 5%",
+      tierNote: "須另行核對：前一日累計負盈利達 $5,000 以上 · 錢包餘額低於 $100 · 最高送 3,888",
       footnote: "隔日儲值後申請 · 錢包餘額須低於 $100 · 出款需達彩金 3 倍流水 · 最高 3,888",
       terms: [
         "活動期間當日累計負盈利達 $5,000 以上，且錢包餘額低於 $100。",
@@ -1212,7 +1212,7 @@ const CAMPAIGN = {
       ],
       rules: [
         "活動時間：12/24（四）即刻起～12/27（日）23:59 止；救援金於隔日儲值後申請。",
-        "活動期間當日累計負盈利達 $5,000 以上（且錢包餘額低於 $100），隔日儲值任意金額，即贈負盈利 5% 聖誕救援金（最高 $3,888）。",
+        "活動期間當日累計負盈利達 $5,000 以上（且錢包餘額低於 $100），隔日儲值任意金額，即贈隔日儲值 5% 聖誕救援金（最高 $3,888）。",
         "第三重彩金碼量為彩金 * 3 倍流水後方可申請出款。",
         "第三重不可與第一重重複申請。",
         "申請時錢包餘額須低於 $100。",
@@ -2900,9 +2900,9 @@ window.__selfTest = function(){
   eq([PART_ERRORS.length, PARTS.map(x => x.id), CAMPAIGN.copyName], [0, ["xm1","xm2","xm3"], "聖誕狂歡"], "聖誕三重設定正確（同日三連充已移除）");
   const [X1, X2, X3] = PARTS;
   assignExtraSlots(PARTS);
-  eq([fieldOf(X1), fieldOf(X2), fieldOf(X3)], ["amount", "extra", "extra2"], "聖誕：欄位分配（累計儲值與負盈利各自一格）");
+  eq([fieldOf(X1), fieldOf(X2), fieldOf(X3)], ["amount", "extra", "amount"], "聖誕：欄位分配（第一重與第三重皆填本次儲值，第二重填累計儲值）");
   eq([X1.tiers.map(t => [t.min, t.bonus, t.multiplier]), X2.tiers.map(t => [t.min, t.bonus, t.multiplier]), X3.tiers.map(t => [t.min, t.pct, t.cap, t.multiplier])],
-     [[[2000,68,3],[5000,188,3],[10000,458,3],[50000,2388,3]], [[30000,588,5],[80000,1888,5],[150000,3888,8],[500000,13888,8]], [[5000,5,3888,3]]], "聖誕：門檻、彩金、流水倍數");
+     [[[2000,68,3],[5000,188,3],[10000,458,3],[50000,2388,3]], [[30000,588,5],[80000,1888,5],[150000,3888,8],[500000,13888,8]], [[1,5,3888,3]]], "聖誕：門檻、彩金、流水倍數");
   [["2000",68],["4999",68],["5000",188],["9999",188],["1萬",458],["49999",458],["5萬",2388],["100萬",2388]].forEach(([d,b]) => {
     const r = calculate(X1, d);
     eq([r.ok, r.bonus, r.required], [true, b, b * 3], `聖誕第一重 calculate(${d})`);
@@ -2919,27 +2919,34 @@ window.__selfTest = function(){
   const x2 = calculate(X2, "15萬"), x2c = buildConfirm(x2), x2f = buildFinish(x2);
   ["申請 【聖誕狂歡三重暴擊-第二重】","活動期間累計儲值:$150,000\n","加贈彩金:3888\n","彩金碼量:31104（彩金）× 8 倍","彩金統一於 12/28（一）12:00 後需主動聯繫客服申請，領取時間 12/28～12/31（四）截止。","每位會員限領一次，依活動期間累計儲值適用最高一階。"].forEach(x => { if(!x2c.includes(x)) fails.push(`聖誕第二重確認文案缺: ${x}`); });
   ["申請項目：聖誕狂歡三重暴擊-第二重","活動期間累計儲值：150,000\n","獲得彩金：3888\n","彩金碼量：31104\n","4.第二重彩金碼量為彩金 * 對應倍數流水後方可申請出款"].forEach(x => { if(!x2f.includes(x)) fails.push(`聖誕第二重結束文案缺: ${x}`); });
-  [["5000",250,750],["10000",500,1500],["77760",3888,11664],["10萬",3888,11664]].forEach(([d,b,req]) => {
+  [["1",0,0],["1300",65,195],["4999",249,747],["5000",250,750],["10000",500,1500],["77760",3888,11664],["100000",3888,11664],["10萬",3888,11664]].forEach(([d,b,req]) => {
     const r = calculate(X3, d);
     eq([r.ok, r.bonus, r.required], [true, b, req], `聖誕第三重 calculate(${d})`);
   });
-  eq(calculate(X3, "4999").reason, "當日累計負盈利 $4,999 未達最低門檻 $5,000，差額 $1。", "聖誕第三重未達門檻");
-  const x3 = calculate(X3, "10000"), x3c = buildConfirm(x3), x3f = buildFinish(x3);
-  ["申請 【聖誕狂歡三重暴擊-第三重】","當日累計負盈利:$10,000\n","加贈彩金:500\n","彩金碼量:1500（彩金）× 3 倍","第三重救援金於隔日儲值後申請。"].forEach(x => { if(!x3c.includes(x)) fails.push(`聖誕第三重確認文案缺: ${x}`); });
-  ["申請項目：聖誕狂歡三重暴擊-第三重","當日累計負盈利：10,000\n","獲得彩金：500\n","彩金碼量：1500\n"].forEach(x => { if(!x3f.includes(x)) fails.push(`聖誕第三重結束文案缺: ${x}`); });
+  eq([calculate(X3, "").ok, calculate(X3, "0").ok, calculate(X3, "").reason], [false, false, "請輸入本次儲值。"], "聖誕第三重未填儲值");
+  eq([X3.input.label, X3.input.hint, X3.short], ["本次儲值", "請輸入隔日儲值金額（任意金額）", "隔日儲值 5% 最高 3,888"], "聖誕第三重改填隔日儲值");
+  const x3 = calculate(X3, "1300"), x3c = buildConfirm(x3), x3f = buildFinish(x3);
+  eq([x3.ok, x3.bonus, x3.required], [true, 65, 195], "聖誕第三重 隔日儲值 1300");
+  ["申請 【聖誕狂歡三重暴擊-第三重】","適用方案:隔日儲值任意金額 5% 救援金","本次儲值:$1,300\n","加贈彩金:65\n","彩金碼量:195（彩金）× 3 倍","所需計算方式:(1300)+(195)=(1495)","第三重救援金於隔日儲值後申請。"].forEach(x => { if(!x3c.includes(x)) fails.push(`聖誕第三重確認文案缺: ${x}`); });
+  ["申請項目：聖誕狂歡三重暴擊-第三重","本次儲值：1,300\n","獲得彩金：65\n","彩金碼量：195\n","所需計算方式:(1300)+(195)=(1495)","2.活動期間當日累計負盈利達 $5,000 以上（且錢包餘額低於 $100），隔日儲值任意金額，即贈隔日儲值 5% 聖誕救援金（最高 $3,888）。"].forEach(x => { if(!x3f.includes(x)) fails.push(`聖誕第三重結束文案缺: ${x}`); });
+  if([x3c, x3f].some(x => x.includes("負盈利:$") || x.includes("負盈利："))) fails.push("聖誕第三重文案不應再要求輸入負盈利");
+  const x3cap = calculate(X3, "100000");
+  eq([x3cap.ok, x3cap.bonus, x3cap.required, x3cap.capped], [true, 3888, 11664, true], "聖誕第三重 隔日儲值 100000 上限 3888");
   [x1c, x1f, x2c, x2f, x3c, x3f].forEach(x => { if(/(加贈彩金|獲得彩金|彩金碼量)[:：][^\n]*[$,]\d/.test(x)) fails.push("聖誕彩金與碼量不應有 $ 或逗號"); });
-  eq([buildRemark(x1).endsWith(" 聖誕狂歡三重暴擊-第一重-458"), buildRemark(x2).endsWith(" 聖誕狂歡三重暴擊-第二重-3888"), buildRemark(x3).endsWith(" 聖誕狂歡三重暴擊-第三重-5%-500")], [true, true, true], "聖誕備註");
+  eq([buildRemark(x1).endsWith(" 聖誕狂歡三重暴擊-第一重-458"), buildRemark(x2).endsWith(" 聖誕狂歡三重暴擊-第二重-3888"), buildRemark(x3).endsWith(" 聖誕狂歡三重暴擊-第三重-5%-65")], [true, true, true], "聖誕備註");
   const x12 = calculateCombo([X1, X2], { amount:"1萬", extra:"8萬" }), x12c = buildConfirm(x12);
   eq([x12.ok, x12.bonus, x12.required], [true, 2346, 10814], "聖誕合併：第一重 3 倍＋第二重 5 倍分開算再加總");
   [`申請 【${CAMPAIGN.copyName}-第一重＋第二重】`,"本次儲值:$10,000\n","活動期間累計儲值:$80,000\n","加贈彩金:2346\n","彩金碼量:10814（第一重 458×3＋第二重 1888×5）"].forEach(x => { if(!x12c.includes(x)) fails.push(`聖誕合併確認文案缺: ${x}`); });
   eq([liveParts(Date.parse("2026-12-27T23:59:58+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-28T00:00:00+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-28T23:59:58+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-29T00:00:00+08:00")).map(x => x.id), liveParts(Date.parse("2026-12-31T23:59:58+08:00")).map(x => x.id), liveParts(Date.parse("2027-01-01T00:00:00+08:00")).length], [["xm1","xm2","xm3"], ["xm2","xm3"], ["xm2","xm3"], ["xm2"], ["xm2"], 0], "聖誕：第一重 12/27 23:59 結束，第三重留到 12/28 23:59，第二重留到 12/31 23:59 領取截止");
   eq(PARTS.some(canStack), false, "聖誕不顯示 1+1 疊加勾選");
-  const x13 = calculateCombo([X1, X3], { amount:"1萬", extra2:"10000" });
+  const x13 = calculateCombo([X1, X3], { amount:"1萬" });
   eq([x13.ok, x13.reason], [false, "第三重不可與第一重重複申請。"], "聖誕：第三重不可與第一重重複申請");
-  const x123 = calculateCombo([X1, X2, X3], { amount:"1萬", extra:"8萬", extra2:"10000" });
+  const x123 = calculateCombo([X1, X2, X3], { amount:"1萬", extra:"8萬" });
   eq([x123.ok, x123.reason], [false, "第三重不可與第一重重複申請。"], "聖誕：三重一起申請時，第三重仍不可與第一重重複申請");
-  const x23 = calculateCombo([X2, X3], { extra:"8萬", extra2:"10000" });
-  eq(x23.ok, true, "聖誕：第二重與第三重仍可合併申請");
+  const x23 = calculateCombo([X2, X3], { extra:"8萬", amount:"1300" }), x23c = buildConfirm(x23), x23f = buildFinish(x23);
+  eq([x23.ok, x23.bonus, x23.required], [true, 1953, 9635], "聖誕：第二重 80,000 與第三重 隔日儲值 1,300 合併申請");
+  [`申請 【${CAMPAIGN.copyName}-第二重＋第三重】`,"本次儲值:$1,300\n","活動期間累計儲值:$80,000\n","加贈彩金:1953\n","彩金碼量:9635（第二重 1888×5＋第三重 65×3）","所需計算方式:(1300)+(9635)=(10935)"].forEach(x => { if(!x23c.includes(x)) fails.push(`聖誕第二三重合併確認文案缺: ${x}`); });
+  ["本次儲值：1,300\n","活動期間累計儲值：80,000\n","獲得彩金：1953\n","彩金碼量：9635\n"].forEach(x => { if(!x23f.includes(x)) fails.push(`聖誕第二三重合併結束文案缺: ${x}`); });
   if(!x3c.includes("第三重不可與第一重重複申請。") || !x3f.includes("第三重不可與第一重重複申請。")) fails.push("聖誕第三重文案缺：第三重不可與第一重重複申請。");
   bad({ ...base, input:"none", tiers:[{ bonus:1 }, { bonus:2 }] }, "固定彩金", "免輸入只能一個方案");
   eq(startLabel(R), "10/20 19:00 開始", "開始時間顯示（台灣時間）");
